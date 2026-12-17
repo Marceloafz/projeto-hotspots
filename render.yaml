@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: hotspots-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/parametros
+    envVars:
+      - key: TRUST_PROXY
+        value: 1
+      - key: MONGO_URI
+        sync: false
+      - key: SEED_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_KEY
+        generateValue: true
